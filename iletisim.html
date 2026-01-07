@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESFİT • İletişim</title>
+    <meta name="description" content="ESFİT ile iletişime geçin. Sorularınız, üyelik talepleriniz için bize ulaşın.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --text:#0d0d0d; --bg:#ffffff; --accent:#00d084; }
+        * { box-sizing: border-box; }
+        html, body { height: 100%; }
+        body { margin: 0; font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; color: var(--text); background: var(--bg); }
+        a { color: inherit; text-decoration: none; }
+        .visually-hidden { position: absolute !important; height: 1px; width: 1px; overflow: hidden; clip: rect(1px, 1px, 1px, 1px); white-space: nowrap; }
+
+        /* sticky header */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: saturate(1.2) blur(8px);
+            background: #000000;
+            border-bottom: 1px solid rgba(0, 208, 132, 0.2);
+        }
+        .site-header__inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 14px 20px;
+        }
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: #ffffff;
+        }
+        .brand__logo { 
+            width: 40px; 
+            height: 40px; 
+            border-radius: 8px; 
+            object-fit: cover; 
+            box-shadow: 0 6px 20px rgba(0,208,132,.15);
+            background: transparent;
+        }
+        .brand__word { display: none; }
+        @media (min-width: 420px) { .brand__word { display: inline; } }
+        nav.primary-nav { display: none; gap: 22px; align-items: center; }
+        nav.primary-nav a { 
+            font-weight: 600; 
+            opacity: .85; 
+            color: #ffffff;
+        }
+        nav.primary-nav a:hover { 
+            opacity: 1; 
+            color: var(--accent);
+        }
+        .dropdown {
+            position: relative;
+        }
+        .dropdown-toggle {
+            font-weight: 600;
+            opacity: .85;
+            color: #ffffff;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .dropdown-toggle:hover {
+            opacity: 1;
+            color: var(--accent);
+        }
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            margin-top: 12px;
+            background: #000000;
+            border: 1px solid rgba(0, 208, 132, 0.3);
+            border-radius: 12px;
+            padding: 8px;
+            min-width: 200px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateX(-50%) translateY(-10px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 100;
+        }
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+        .dropdown-menu a {
+            display: block;
+            padding: 12px 16px;
+            color: #ffffff;
+            font-weight: 500;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+        .dropdown-menu a:hover {
+            background: rgba(0, 208, 132, 0.15);
+            color: var(--accent);
+        }
+        .dropdown-sub {
+            border-top: 1px solid rgba(255,255,255,0.08);
+            margin-top: 6px;
+            padding-top: 8px;
+            display: grid;
+            gap: 6px;
+        }
+        .dropdown-sub__title {
+            padding: 6px 10px;
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 13px;
+        }
+        .dropdown-sub__link {
+            padding-left: 12px;
+        }
+        .header-cta {
+            display: none; padding: 10px 14px; background: var(--accent); color: #021; font-weight: 700; border-radius: 10px;
+            box-shadow: 0 8px 24px rgba(0,208,132,.35);
+        }
+        .header-cart {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 14px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            font-weight: 600;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            text-decoration: none;
+        }
+        .header-cart:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+        .header-cart__icon {
+            font-size: 20px;
+        }
+        .header-cart__badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: var(--accent);
+            color: #021;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 2px 6px;
+            border-radius: 10px;
+            min-width: 18px;
+            text-align: center;
+            display: none;
+        }
+        .header-cart__badge.active {
+            display: block;
+        }
+        @media (min-width: 768px) {
+            nav.primary-nav { display: inline-flex; }
+            .header-cta { display: inline-flex; }
+            .header-cart { display: inline-flex; }
+        }
+
+        /* sections */
+        .section { padding: 56px 20px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .section h2 { font-size: clamp(24px, 4vw, 36px); margin: 0 0 14px; letter-spacing: -0.02em; }
+        .section p.lead { margin: 0 0 24px; font-size: 16px; opacity: .8; }
+
+        /* Page Header */
+        .page-header {
+            text-align: center;
+            padding: 100px 20px 80px;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0f0f0f 100%);
+            color: #ffffff;
+            position: relative;
+            overflow: hidden;
+        }
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(0,208,132,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(0,208,132,0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        .page-header > * {
+            position: relative;
+            z-index: 1;
+        }
+        .back-link {
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 30px;
+            color: #d0d0d0;
+            padding: 10px 20px;
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 50px;
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        .back-link:hover {
+            color: var(--accent);
+            border-color: var(--accent);
+            background: rgba(0,208,132,0.15);
+            transform: translateX(-4px);
+            box-shadow: 0 4px 20px rgba(0,208,132,0.2);
+        }
+        .page-header h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            margin: 0 0 20px;
+            color: #ffffff;
+            background: linear-gradient(135deg, #ffffff 0%, var(--accent) 50%, #ffffff 100%);
+            background-size: 200% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientFlow 5s ease infinite;
+        }
+        .page-header .lead {
+            color: #d0d0d0;
+            opacity: 0.9;
+        }
+        
+        @keyframes gradientFlow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* contact */
+        .contact {
+            background: linear-gradient(135deg, #f8fffe 0%, #ffffff 50%, #f0f8f5 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .contact::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(0,208,132,0.15) 0%, transparent 45%),
+                radial-gradient(circle at 80% 80%, rgba(0,208,132,0.08) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        .contact .container {
+            position: relative;
+            z-index: 1;
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+        @media (min-width: 900px) {
+            .contact-grid {
+                grid-template-columns: 0.9fr 1.1fr;
+                gap: 32px;
+            }
+        }
+        .contact-card {
+            background: #0a0a0a;
+            color: #ffffff;
+            border-radius: 24px;
+            padding: 32px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,255,255,0.08);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .contact-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-hover));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+        .contact-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 24px 48px rgba(0,208,132,0.25);
+            border-color: rgba(0,208,132,0.3);
+        }
+        .contact-card:hover::before {
+            transform: scaleX(1);
+        }
+        .contact-card h3 {
+            margin: 0 0 12px;
+            font-size: 22px;
+            letter-spacing: -0.01em;
+            color: var(--accent);
+            font-weight: 800;
+        }
+        .contact-card p {
+            margin: 0 0 24px;
+            color: #d0d0d0;
+            line-height: 1.6;
+        }
+        .contact-card .info-list {
+            margin: 0;
+            display: grid;
+            gap: 20px;
+        }
+        .contact-card .info-list > div {
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+        .contact-card .info-list > div:last-child {
+            border-bottom: none;
+        }
+        .contact-card .info-list > div:hover {
+            transform: translateX(4px);
+        }
+        .contact-card .info-list span {
+            display: block;
+            font-weight: 600;
+            color: var(--accent);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .contact-card .info-list a {
+            color: #ffffff;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .contact-card .info-list a:hover {
+            color: var(--accent);
+            transform: translateX(4px);
+        }
+        .contact-card .info-list a .whatsapp-icon {
+            font-size: 20px;
+            filter: drop-shadow(0 2px 4px rgba(37, 211, 102, 0.4));
+            transition: transform 0.3s ease;
+        }
+        .contact-card .info-list a:hover .whatsapp-icon {
+            transform: scale(1.2);
+            filter: drop-shadow(0 4px 8px rgba(37, 211, 102, 0.6));
+        }
+        .contact-form {
+            background: rgba(255,255,255,0.95);
+            border-radius: 24px;
+            padding: 32px;
+            box-shadow: 0 24px 60px rgba(0,0,0,0.12);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        .contact-form form {
+            display: grid;
+            gap: 20px;
+        }
+        .contact-form label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #0a0a0a;
+            margin-bottom: 6px;
+            display: block;
+        }
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 14px;
+            border: 1px solid rgba(0,0,0,0.1);
+            font-size: 15px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            background: #ffffff;
+        }
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(0,208,132,0.1);
+        }
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        .contact-form button {
+            padding: 16px 32px;
+            background: var(--accent);
+            color: #021;
+            border: none;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 24px rgba(0,208,132,.3);
+        }
+        .contact-form button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(0,208,132,.4);
+            background: #00ff9d;
+        }
+        .contact-form button:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header" role="navigation" aria-label="Ana menü">
+        <div class="site-header__inner">
+            <a class="brand" href="index.html" aria-label="ESFİT anasayfa">
+                <img class="brand__logo" src="logo.jpg" alt="ESFİT logo">
+                <span class="brand__word">ESFİT</span>
+            </a>
+            <nav class="primary-nav" aria-label="Birincil">
+                <a href="index.html">Anasayfa</a>
+                <a href="programlar.html">Programlar</a>
+                <a href="fiyatlar.html">Fiyatlar</a>
+                <div class="dropdown">
+                    <span class="dropdown-toggle">Ürünler <span style="font-size: 12px;">▼</span></span>
+                    <div class="dropdown-menu">
+                        <a href="yogaürünleri.html">Yoga Ürünleri</a>
+                        <a href="supplement.html">Supplementler</a>
+                        <div class="dropdown-sub">
+                            <span class="dropdown-sub__title">Giyim</span>
+                            <a class="dropdown-sub__link" href="kadıngiyim.html">Kadın</a>
+                            <a class="dropdown-sub__link" href="erkekgiyim.html">Erkek</a>
+                        </div>
+                    </div>
+                </div>
+                <a href="yorumlar.html">Yorumlar</a>
+                <a href="iletisim.html">İletişim</a>
+            </nav>
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <a class="header-cart" href="sepet.html" aria-label="Sepetim">
+                    <span class="header-cart__icon">🛒</span>
+                    <span class="header-cart__badge" id="cartBadge"></span>
+                </a>
+                <a class="header-cta" href="hemenbasla.html">Hemen Başla</a>
+            </div>
+        </div>
+    </header>
+
+    <header class="page-header">
+        <h1>Bize Ulaşın</h1>
+        <p class="lead">Sorularınız, üyelik talepleriniz veya stüdyomuzu ziyaret etmek için bize bir mesaj bırakın.</p>
+    </header>
+
+    <section class="section contact" aria-labelledby="contact-title">
+        <div class="container">
+            <h2 id="contact-title" class="visually-hidden">İletişim</h2>
+            <div class="contact-grid">
+                <div class="contact-card" aria-label="İletişim bilgileri">
+                    <h3>İletişim Bilgileri</h3>
+                    <p>Uzman ekibimiz size en kısa sürede dönüş yapacaktır. Dilerseniz telefon ya da e-posta ile de ulaşabilirsiniz.</p>
+                    <div class="info-list">
+                        <div>
+                            <span>Telefon</span>
+                            <a href="tel:+905443599751">+90 544 359 9751</a>
+                        </div>
+                        <div>
+                            <span>E-posta</span>
+                            <a href="mailto:serkanerbil868@gmail.com">serkanerbil868@gmail.com</a>
+                        </div>
+                        <div>
+                            <span>Adres</span>
+                            İstanbul, Türkiye
+                        </div>
+                        <div>
+                            <span>WhatsApp</span>
+                            <a href="https://wa.me/905443599751" target="_blank" rel="noopener noreferrer">
+                                <span class="whatsapp-icon">💬</span>
+                                <span>WhatsApp ile Mesaj Gönder</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form" aria-label="İletişim formu">
+                    <h3 style="margin: 0 0 20px; font-size: 22px; color: #0a0a0a;">Mesaj Gönder</h3>
+                    <form id="contactForm" action="#" method="post">
+                        <div>
+                            <label for="name">Ad Soyad</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div>
+                            <label for="email">E-posta</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div>
+                            <label for="phone">Telefon</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+                        <div>
+                            <label for="message">Mesajınız</label>
+                            <textarea id="message" name="message" required></textarea>
+                        </div>
+                        <button type="submit">Mesaj Gönder</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Form verilerini al
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const message = document.getElementById('message').value;
+            
+            // WhatsApp mesaj formatı oluştur
+            let whatsappMessage = `*ESFİT İletişim Formu*\n\n`;
+            whatsappMessage += `*Ad Soyad:* ${name}\n`;
+            whatsappMessage += `*E-posta:* ${email}\n`;
+            if (phone) {
+                whatsappMessage += `*Telefon:* ${phone}\n`;
+            }
+            whatsappMessage += `*Mesaj:*\n${message}`;
+            
+            // WhatsApp numarası (905443599751)
+            const whatsappNumber = '905443599751';
+            
+            // URL encode mesajı
+            const encodedMessage = encodeURIComponent(whatsappMessage);
+            
+            // WhatsApp linkini oluştur ve aç
+            const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+            window.open(whatsappUrl, '_blank');
+            
+            // Formu temizle
+            this.reset();
+            
+            // Kullanıcıya bilgi ver (opsiyonel)
+            alert('WhatsApp açılıyor... Mesajınızı göndermek için WhatsApp\'ta "Gönder" butonuna tıklayın.');
+        });
+        
+        // Update cart badge
+        function updateCartBadge() {
+            const cartBadge = document.getElementById('cartBadge');
+            if (cartBadge) {
+                const cart = JSON.parse(localStorage.getItem('esfitCart') || '[]');
+                const count = cart.length;
+                if (count > 0) {
+                    cartBadge.textContent = count;
+                    cartBadge.classList.add('active');
+                } else {
+                    cartBadge.classList.remove('active');
+                }
+            }
+        }
+        updateCartBadge();
+    </script>
+</body>
+</html>

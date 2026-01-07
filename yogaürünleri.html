@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESFİT • Yoga Ürünleri</title>
+    <meta name="description" content="Yoga pratiklerin için mat, blok, direnç bandı ve masaj aleti gibi premium ürünleri keşfet.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --text:#0d0d0d; --bg:#ffffff; --accent:#00d084; }
+        * { box-sizing: border-box; }
+        html, body { height: 100%; }
+        body { margin: 0; font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; color: var(--text); background: var(--bg); }
+        a { color: inherit; text-decoration: none; }
+        .visually-hidden { position: absolute !important; height: 1px; width: 1px; overflow: hidden; clip: rect(1px, 1px, 1px, 1px); white-space: nowrap; }
+
+        /* sticky header */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: saturate(1.2) blur(8px);
+            background: #000000;
+            border-bottom: 1px solid rgba(0, 208, 132, 0.2);
+        }
+        .site-header__inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 14px 20px;
+        }
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: #ffffff;
+        }
+        .brand__logo { 
+            width: 40px; 
+            height: 40px; 
+            border-radius: 8px; 
+            object-fit: cover; 
+            box-shadow: 0 6px 20px rgba(0,208,132,.15);
+            background: transparent;
+        }
+        .brand__word { display: none; }
+        @media (min-width: 420px) { .brand__word { display: inline; } }
+        nav.primary-nav { display: none; gap: 22px; align-items: center; }
+        nav.primary-nav a { 
+            font-weight: 600; 
+            opacity: .85; 
+            color: #ffffff;
+        }
+        nav.primary-nav a:hover { 
+            opacity: 1; 
+            color: var(--accent);
+        }
+        
+        /* Mobile Menu Toggle */
+        .mobile-menu-toggle {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            z-index: 100;
+        }
+        .mobile-menu-toggle span {
+            width: 24px;
+            height: 2px;
+            background: #ffffff;
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+        .mobile-menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(7px, 7px);
+        }
+        .mobile-menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .mobile-menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+        @media (min-width: 768px) {
+            .mobile-menu-toggle { display: none; }
+        }
+        
+        /* Mobile Menu */
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            max-width: 320px;
+            height: 100vh;
+            background: #000000;
+            backdrop-filter: blur(20px);
+            z-index: 99;
+            transition: right 0.3s ease;
+            overflow-y: auto;
+            padding: 80px 24px 24px;
+            box-shadow: -4px 0 20px rgba(0,0,0,0.5);
+        }
+        .mobile-nav.active {
+            right: 0;
+        }
+        .mobile-nav a {
+            display: block;
+            padding: 14px 16px;
+            color: #ffffff;
+            font-weight: 600;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            transition: all 0.3s ease;
+        }
+        .mobile-nav a:hover {
+            background: rgba(0, 208, 132, 0.15);
+            color: var(--accent);
+        }
+        .mobile-nav .dropdown {
+            margin-bottom: 8px;
+        }
+        .mobile-nav .dropdown-toggle {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 16px;
+            color: #ffffff;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .mobile-nav .dropdown-toggle:hover {
+            background: rgba(0, 208, 132, 0.15);
+            color: var(--accent);
+        }
+        .mobile-nav .dropdown-menu {
+            position: static;
+            transform: none;
+            opacity: 1;
+            visibility: visible;
+            display: none;
+            margin-top: 8px;
+            margin-left: 16px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(0, 208, 132, 0.2);
+            border-radius: 10px;
+            padding: 8px;
+            box-shadow: none;
+        }
+        .mobile-nav .dropdown.active .dropdown-menu {
+            display: block;
+        }
+        .mobile-nav .dropdown-menu a {
+            padding: 10px 12px;
+            font-size: 14px;
+        }
+        .mobile-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 98;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        .mobile-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .dropdown {
+            position: relative;
+        }
+        .dropdown-toggle {
+            font-weight: 600;
+            opacity: .85;
+            color: #ffffff;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .dropdown-toggle:hover {
+            opacity: 1;
+            color: var(--accent);
+        }
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            margin-top: 12px;
+            background: #000000;
+            border: 1px solid rgba(0, 208, 132, 0.3);
+            border-radius: 12px;
+            padding: 8px;
+            min-width: 200px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateX(-50%) translateY(-10px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 100;
+        }
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+        .dropdown-menu a {
+            display: block;
+            padding: 12px 16px;
+            color: #ffffff;
+            font-weight: 500;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+        .dropdown-menu a:hover {
+            background: rgba(0, 208, 132, 0.15);
+            color: var(--accent);
+        }
+        .dropdown-sub {
+            border-top: 1px solid rgba(255,255,255,0.08);
+            margin-top: 6px;
+            padding-top: 8px;
+            display: grid;
+            gap: 6px;
+        }
+        .dropdown-sub__title {
+            padding: 6px 10px;
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 13px;
+        }
+        .dropdown-sub__link {
+            padding-left: 12px;
+        }
+        .header-cta {
+            display: none; padding: 10px 14px; background: var(--accent); color: #021; font-weight: 700; border-radius: 10px;
+            box-shadow: 0 8px 24px rgba(0,208,132,.35);
+        }
+        .header-cart {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 14px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            font-weight: 600;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            text-decoration: none;
+        }
+        .header-cart:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+        .header-cart__icon {
+            font-size: 20px;
+        }
+        .header-cart__badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: var(--accent);
+            color: #021;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 2px 6px;
+            border-radius: 10px;
+            min-width: 18px;
+            text-align: center;
+            display: none;
+        }
+        .header-cart__badge.active {
+            display: block;
+        }
+        @media (min-width: 768px) {
+            nav.primary-nav { display: inline-flex; }
+            .header-cta { display: inline-flex; }
+            .header-cart { display: inline-flex; }
+        }
+
+        .hero {
+            position: relative;
+            height: 76vh;
+            min-height: 400px;
+            width: 100%;
+            overflow: hidden;
+            background: #111;
+        }
+        @media (max-width: 767px) {
+            .hero {
+                height: 60vh;
+                min-height: 350px;
+            }
+        }
+        .hero__video,
+        .hero__image {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            filter: saturate(1.15) contrast(1.05);
+        }
+        .hero__overlay {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(120% 140% at 80% 20%, rgba(255,255,255,0.25) 0%, rgba(255,255,255,0.05) 35%, rgba(0,0,0,0.25) 100%),
+                linear-gradient(180deg, rgba(0,0,0,0.00) 0%, rgba(0,0,0,0.35) 70%, rgba(0,0,0,0.6) 100%);
+            pointer-events: none;
+        }
+        .hero__copy {
+            position: absolute;
+            left: clamp(16px, 6vw, 80px);
+            bottom: clamp(16px, 12vh, 120px);
+            color: #fff;
+            max-width: 720px;
+        }
+        .hero__eyebrow {
+            display: inline-block;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            font-weight: 600;
+            font-size: 12px;
+            opacity: .9;
+            background: rgba(255,255,255,.14);
+            border: 1px solid rgba(255,255,255,.22);
+            padding: 6px 10px;
+            border-radius: 999px;
+            backdrop-filter: blur(6px);
+        }
+        .hero__title {
+            margin: 14px 0 10px 0;
+            font-size: clamp(32px, 6vw, 60px);
+            line-height: 1.05;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: #fff;
+            text-shadow: 0 2px 24px rgba(0,0,0,.45);
+        }
+        .hero__subtitle {
+            margin: 0;
+            font-size: clamp(14px, 2.2vw, 18px);
+            line-height: 1.6;
+            opacity: .95;
+            color: #f2f2f2;
+        }
+
+        .section { padding: 56px 20px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .section h2 { font-size: clamp(24px, 4vw, 36px); margin: 0 0 14px; letter-spacing: -0.02em; }
+        .section p.lead { margin: 0 0 24px; font-size: 16px; opacity: .8; }
+        
+        @media (max-width: 767px) {
+            .section { padding: 40px 16px; }
+            .section h2 { font-size: clamp(22px, 5vw, 28px); }
+            .section p.lead { font-size: 15px; }
+        }
+
+        .benefits { 
+            background: linear-gradient(135deg, #f8fffe 0%, #ffffff 50%, #f0f8f5 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .benefits::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(0,208,132,0.05) 0%, transparent 45%),
+                radial-gradient(circle at 80% 80%, rgba(0,208,132,0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        .benefits__grid { 
+            display: grid; 
+            gap: 20px; 
+            grid-template-columns: 1fr;
+            position: relative;
+            z-index: 1;
+        }
+        .benefit {
+            background: #0a0a0a; 
+            border: 1px solid #2a2a2a; 
+            border-radius: 18px; 
+            padding: 24px; 
+            box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+            transition: all 0.3s ease;
+            color: #fff;
+        }
+        .benefit:hover { 
+            transform: translateY(-6px); 
+            border-color: #00d084; 
+            box-shadow: 0 16px 36px rgba(0,208,132,0.28);
+        }
+        .benefit h3 { margin: 0 0 10px; font-size: 18px; }
+        .benefit p { margin: 0; color: #cfcfcf; line-height: 1.6; }
+        @media (min-width: 480px) { .benefits__grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 720px) { .benefits__grid { grid-template-columns: repeat(3, 1fr); } }
+
+        .products { 
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0f0f0f 100%);
+            color: #ffffff;
+            position: relative;
+            overflow: hidden;
+        }
+        .products::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(0,208,132,0.12) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(0,208,132,0.08) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        .product-grid { 
+            display: grid; 
+            gap: 24px; 
+            grid-template-columns: 1fr;
+            position: relative;
+            z-index: 1;
+        }
+        .product-card { 
+            border: 2px solid rgba(0,208,132,0.2); 
+            background: linear-gradient(145deg, #1a1a1a 0%, #2a2a2a 100%);
+            border-radius: 20px; 
+            overflow: hidden;
+            position: relative;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            display: grid;
+            grid-template-rows: 220px auto;
+        }
+        .product-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(0,208,132,0.4);
+            box-shadow: 0 16px 48px rgba(0,208,132,0.2);
+        }
+        .product-card img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+            display: block;
+            filter: saturate(1.05) contrast(1.08);
+            transition: transform 0.3s ease;
+        }
+        .product-card:hover img {
+            transform: scale(1.04);
+        }
+        .product-card__body { padding: 22px; display: grid; gap: 10px; }
+        .product-card h3 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
+        .product-card p { margin: 0; color: #d0d0d0; line-height: 1.55; }
+        .price-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .price { font-weight: 800; font-size: 20px; letter-spacing: -0.02em; color: #00d084; }
+        .pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #e8e8e8; font-weight: 600; font-size: 12px; }
+        .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 16px; border-radius: 12px; font-weight: 700; white-space: nowrap; border: none; cursor: pointer; font-family: inherit; font-size: inherit; }
+        .btn-primary { background: var(--accent); color: #021; box-shadow: 0 10px 28px rgba(0,208,132,.3); }
+        .btn-ghost { background: rgba(255,255,255,0.08); color: #ffffff; border: 1px solid rgba(255,255,255,0.12); }
+        
+        @media (max-width: 480px) {
+            .price-row { flex-direction: column; align-items: flex-start; }
+            .btn { width: 100%; justify-content: center; }
+        }
+        @media (min-width: 480px) { .product-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 900px) { .product-grid { grid-template-columns: repeat(3, 1fr); } }
+
+        .bundle { 
+            background: linear-gradient(135deg, #00d084 0%, #00a86b 50%, #00d084 100%);
+            color: #ffffff;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+        .bundle::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(circle at 30% 20%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 70% 80%, rgba(255,255,255,0.07) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        .bundle .card {
+            display: inline-block;
+            background: rgba(255,255,255,0.1);
+            border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 20px;
+            padding: 26px 28px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 16px 48px rgba(0,0,0,0.25);
+            position: relative;
+            z-index: 1;
+        }
+        .footer-note {
+            margin-top: 14px;
+            font-size: 13px;
+            opacity: .9;
+        }
+
+        footer.site-footer { 
+            background: linear-gradient(135deg, #00d084 0%, #00a86b 50%, #00d084 100%);
+            color: #ffffff;
+            position: relative;
+            overflow: hidden;
+        }
+        footer.site-footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 30% 20%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 70% 80%, rgba(255,255,255,0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        .footer-grid { 
+            display: grid; 
+            gap: 24px; 
+            grid-template-columns: 1fr;
+            position: relative;
+            z-index: 1;
+        }
+        .footer-grid a { 
+            color: #ffffff; 
+            opacity: .9;
+            transition: all 0.3s ease;
+        }
+        .footer-grid a:hover { 
+            opacity: 1;
+            color: #e8f8f0;
+        }
+        .footer-grid strong {
+            color: #ffffff;
+            text-shadow: 0 1px 4px rgba(0,0,0,0.2);
+        }
+        .footer-grid p {
+            color: #f0f8f4;
+        }
+        .muted { 
+            opacity: .9; 
+            font-size: 14px;
+            color: #f0f8f4;
+        }
+        @media (min-width: 720px) { .footer-grid { grid-template-columns: 2fr 1fr 1fr; } }
+    </style>
+</head>
+<body>
+    <header class="site-header" role="navigation" aria-label="Ana menü">
+        <div class="site-header__inner">
+            <a class="brand" href="index.html" aria-label="ESFİT anasayfa">
+                <img class="brand__logo" src="logo.jpg" alt="ESFİT logo">
+                <span class="brand__word">ESFİT</span>
+            </a>
+            <nav class="primary-nav" aria-label="Birincil">
+                <a href="index.html">Anasayfa</a>
+                <a href="programlar.html">Programlar</a>
+                <a href="fiyatlar.html">Fiyatlar</a>
+                <div class="dropdown">
+                    <span class="dropdown-toggle">Ürünler <span style="font-size: 12px;">▼</span></span>
+                    <div class="dropdown-menu">
+                        <a href="yogaürünleri.html">Yoga Ürünleri</a>
+                        <a href="supplement.html">Supplementler</a>
+                        <div class="dropdown-sub">
+                            <span class="dropdown-sub__title">Giyim</span>
+                            <a class="dropdown-sub__link" href="kadıngiyim.html">Kadın</a>
+                            <a class="dropdown-sub__link" href="erkekgiyim.html">Erkek</a>
+                        </div>
+                    </div>
+                </div>
+                <a href="yorumlar.html">Yorumlar</a>
+                <a href="iletisim.html">İletişim</a>
+            </nav>
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <a class="header-cart" href="sepet.html" aria-label="Sepetim">
+                    <span class="header-cart__icon">🛒</span>
+                    <span class="header-cart__badge" id="cartBadge"></span>
+                </a>
+                <a class="header-cta" href="hemenbasla.html">Hemen Başla</a>
+            </div>
+            <button class="mobile-menu-toggle" aria-label="Menüyü aç/kapat">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+    
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobil menü">
+        <a href="index.html">Anasayfa</a>
+        <a href="programlar.html">Programlar</a>
+        <a href="fiyatlar.html">Fiyatlar</a>
+        <div class="dropdown">
+            <span class="dropdown-toggle">Ürünler <span style="font-size: 12px;">▼</span></span>
+            <div class="dropdown-menu">
+                <a href="yogaürünleri.html">Yoga Ürünleri</a>
+                <a href="supplement.html">Supplementler</a>
+                <div class="dropdown-sub">
+                    <span class="dropdown-sub__title">Giyim</span>
+                    <a class="dropdown-sub__link" href="kadıngiyim.html">Kadın</a>
+                    <a class="dropdown-sub__link" href="erkekgiyim.html">Erkek</a>
+                </div>
+            </div>
+        </div>
+        <a href="yorumlar.html">Yorumlar</a>
+        <a href="iletisim.html">İletişim</a>
+        <a href="sepet.html" style="background: rgba(255,255,255,0.1); color: #ffffff; margin-top: 16px; text-align: center; border: 1px solid rgba(255,255,255,0.2);">🛒 Sepetim</a>
+        <a href="hemenbasla.html" style="background: var(--accent); color: #021; margin-top: 8px; text-align: center;">Hemen Başla</a>
+    </nav>
+
+    <main class="hero" role="banner" aria-label="Yoga ürünleri">
+        <video
+            class="hero__video"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="auto"
+        >
+            <source src="yoga.mp4" type="video/mp4">
+            Tarayıcınız bu videoyu desteklemiyor.
+        </video>
+        <div class="hero__overlay" aria-hidden="true"></div>
+        <div class="hero__copy">
+            <span class="hero__eyebrow">Yoga Koleksiyonu</span>
+            <h1 class="hero__title">Dengeni Bul, Pratiğini Güçlendir</h1>
+            <p class="hero__subtitle">Kaymaz matlardan destekleyici bloklara, recovery masaj aletlerinden direnç bantlarına kadar her şey tek sayfada.</p>
+        </div>
+    </main>
+
+    <section class="section benefits" aria-labelledby="benefits-title">
+        <div class="container">
+            <h2 id="benefits-title">Pratiğin İçin Tasarlandı</h2>
+            <p class="lead">Her ürün stüdyomuzda test edildi, hijyen ve dayanıklılık standartlarımızı karşılıyor.</p>
+            <div class="benefits__grid">
+                <div class="benefit">
+                    <h3>Kaymaz ve Destekleyici</h3>
+                    <p>Mat ve blok yüzeyleri ter tutmaz, pozlarda güvenle kalmanı sağlar.</p>
+                </div>
+                <div class="benefit">
+                    <h3>Dayanıklı ve Uzun Ömürlü</h3>
+                    <p>Yoğun kullanımda formunu koruyan yüksek yoğunluklu malzemeler.</p>
+                </div>
+                <div class="benefit">
+                    <h3>Setini Kişiselleştir</h3>
+                    <p>Band, top ve masaj aletiyle antrenman sonrası toparlanmanı hızlandır.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section products" aria-labelledby="products-title">
+        <div class="container">
+            <h2 id="products-title">Yoga Ürünleri</h2>
+            <p class="lead">Stüdyo kalitesinde ekipmanlarla evde veya salonda konforlu bir pratik.</p>
+            <div class="product-grid">
+                <article class="product-card">
+                    <img src="mat.jpg" alt="Kaymaz yoga matı">
+                    <div class="product-card__body">
+                        <div class="price-row">
+                            <h3>Premium Yoga Mat</h3>
+                            <span class="pill">4.5mm kaymaz</span>
+                        </div>
+                        <p>Yüksek yoğunluklu, çift dokulu yüzey. Ter tutmaz, diz ve bilekleri destekler.</p>
+                        <div class="price-row">
+                            <span class="price">1.290₺</span>
+                            <button class="btn btn-primary" onclick="addToCart('Premium Yoga Mat', '1.290₺', 'mat.jpg', 'Yüksek yoğunluklu, çift dokulu yüzey. Ter tutmaz, diz ve bilekleri destekler.')">Sipariş Ver</button>
+                        </div>
+                    </div>
+                </article>
+                <article class="product-card">
+                    <img src="blok.jpg" alt="Yoga blok">
+                    <div class="product-card__body">
+                        <div class="price-row">
+                            <h3>Denge Blok Seti (2'li)</h3>
+                            <span class="pill">EVA yoğun</span>
+                        </div>
+                        <p>Açık hücreli yapısı kaymayı önler; ters duruş ve esneme hareketlerinde ekstra destek.</p>
+                        <div class="price-row">
+                            <span class="price">640₺</span>
+                            <button class="btn btn-primary" onclick="addToCart('Denge Blok Seti (2\'li)', '640₺', 'blok.jpg', 'Açık hücreli yapısı kaymayı önler; ters duruş ve esneme hareketlerinde ekstra destek.')">Sipariş Ver</button>
+                        </div>
+                    </div>
+                </article>
+                <article class="product-card">
+                    <img src="dirençbant.jpg" alt="Direnç bandı seti">
+                    <div class="product-card__body">
+                        <div class="price-row">
+                            <h3>Direnç Bandı Seti</h3>
+                            <span class="pill">3 seviye</span>
+                        </div>
+                        <p>Light/Medium/Heavy seçenekleriyle ısınma, mobilite ve güçlenme için ideal.</p>
+                        <div class="price-row">
+                            <span class="price">450₺</span>
+                            <button class="btn btn-primary" onclick="addToCart('Direnç Bandı Seti', '450₺', 'dirençbant.jpg', 'Light/Medium/Heavy seçenekleriyle ısınma, mobilite ve güçlenme için ideal.')">Sipariş Ver</button>
+                        </div>
+                    </div>
+                </article>
+                <article class="product-card">
+                    <img src="top.jpg" alt="Pilates topu">
+                    <div class="product-card__body">
+                        <div class="price-row">
+                            <h3>Denge & Pilates Topu</h3>
+                            <span class="pill">55/65/75 cm</span>
+                        </div>
+                        <p>Patlama önleyici, mat dokulu yüzey. Çekirdek ve denge çalışmaları için.</p>
+                        <div class="price-row">
+                            <span class="price">520₺</span>
+                            <button class="btn btn-primary" onclick="addToCart('Denge & Pilates Topu', '520₺', 'top.jpg', 'Patlama önleyici, mat dokulu yüzey. Çekirdek ve denge çalışmaları için.')">Sipariş Ver</button>
+                        </div>
+                    </div>
+                </article>
+                <article class="product-card">
+                    <img src="masajaleti.jpg" alt="Masaj ve tetik nokta aleti">
+                    <div class="product-card__body">
+                        <div class="price-row">
+                            <h3>Masaj & Tetik Nokta Aleti</h3>
+                            <span class="pill">Recovery</span>
+                        </div>
+                        <p>Yoğun pratik sonrası kas gevşetme ve fasya mobilizasyonu için kompakt tasarım.</p>
+                        <div class="price-row">
+                            <span class="price">890₺</span>
+                            <button class="btn btn-primary" onclick="addToCart('Masaj & Tetik Nokta Aleti', '890₺', 'masajaleti.jpg', 'Yoğun pratik sonrası kas gevşetme ve fasya mobilizasyonu için kompakt tasarım.')">Sipariş Ver</button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="section bundle" aria-labelledby="bundle-title">
+        <div class="container">
+            <div class="card">
+                <h2 id="bundle-title">Setini Yap, %10 Avantaj Yakala</h2>
+                <p class="lead" style="color:#e8f8f0;">Mat + Blok Seti + Direnç Bandı siparişlerinde ücretsiz kargo ve dezenfekte edilmiş teslimat.</p>
+                <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:12px;">
+                    <a class="btn btn-primary" href="iletisim.html">WhatsApp ile Sipariş</a>
+                    <a class="btn btn-ghost" href="hemenbasla.html">Stüdyoda Gör</a>
+                </div>
+                <p class="footer-note">Soruların için 7/24 bize ulaşabilirsin: +90 544 359 9751</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="section site-footer" aria-labelledby="footer-title">
+        <div class="container">
+            <h2 id="footer-title" class="visually-hidden">Alt Bilgi</h2>
+            <div class="footer-grid">
+                <div>
+                    <strong>ESFİT</strong>
+                    <p class="muted">Modern, aydınlık ve enerjik bir yoga & fitness deneyimi.</p>
+                </div>
+                <div>
+                    <strong>İletişim</strong>
+                    <p class="muted">Adres: İstanbul, Türkiye<br>Tel: +90 544 359 9751<br>E-posta: serkanerbil868@gmail.com</p>
+                </div>
+                <div>
+                    <strong>Sosyal</strong>
+                    <p><a href="#">Instagram</a> · <a href="#">YouTube</a> · <a href="#">X</a></p>
+                </div>
+            </div>
+            <p class="muted" style="margin-top:16px;">© <span id="yil"></span> ESFİT. Tüm hakları saklıdır.</p>
+        </div>
+        <script>
+            document.getElementById('yil').textContent = new Date().getFullYear();
+            
+            // Mobile menu toggle
+            const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+            const mobileNav = document.getElementById('mobileNav');
+            const mobileOverlay = document.getElementById('mobileOverlay');
+            const mobileDropdowns = document.querySelectorAll('.mobile-nav .dropdown');
+            
+            if (mobileMenuToggle) {
+                mobileMenuToggle.addEventListener('click', function() {
+                    mobileMenuToggle.classList.toggle('active');
+                    mobileNav.classList.toggle('active');
+                    mobileOverlay.classList.toggle('active');
+                    document.body.style.overflow = mobileNav.classList.contains('active') ? 'hidden' : '';
+                });
+            }
+            
+            if (mobileOverlay) {
+                mobileOverlay.addEventListener('click', function() {
+                    mobileMenuToggle.classList.remove('active');
+                    mobileNav.classList.remove('active');
+                    mobileOverlay.classList.remove('active');
+                    document.body.style.overflow = '';
+                });
+            }
+            
+            if (mobileDropdowns.length > 0) {
+                mobileDropdowns.forEach(dropdown => {
+                    const toggle = dropdown.querySelector('.dropdown-toggle');
+                    if (toggle) {
+                        toggle.addEventListener('click', function(e) {
+                            e.preventDefault();
+                            dropdown.classList.toggle('active');
+                        });
+                    }
+                });
+            }
+            
+            // Add to cart function
+            function addToCart(name, price, image, description) {
+                const cart = JSON.parse(localStorage.getItem('esfitCart') || '[]');
+                cart.push({
+                    name: name,
+                    price: price,
+                    image: image,
+                    description: description,
+                    quantity: 1
+                });
+                localStorage.setItem('esfitCart', JSON.stringify(cart));
+                window.location.href = 'sepet.html';
+            }
+            
+            // Update cart badge
+            function updateCartBadge() {
+                const cartBadge = document.getElementById('cartBadge');
+                if (cartBadge) {
+                    const cart = JSON.parse(localStorage.getItem('esfitCart') || '[]');
+                    const count = cart.length;
+                    if (count > 0) {
+                        cartBadge.textContent = count;
+                        cartBadge.classList.add('active');
+                    } else {
+                        cartBadge.classList.remove('active');
+                    }
+                }
+            }
+            updateCartBadge();
+        </script>
+    </footer>
+</body>
+</html>

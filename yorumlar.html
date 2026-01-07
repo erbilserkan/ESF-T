@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESFİT • Yorumlar</title>
+    <meta name="description" content="ESFİT üyelerinin yorumları ve değerlendirmeleri.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --text:#0d0d0d; --bg:#ffffff; --accent:#00d084; }
+        * { box-sizing: border-box; }
+        html, body { height: 100%; }
+        body { margin: 0; font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; color: var(--text); background: var(--bg); }
+        a { color: inherit; text-decoration: none; }
+        .visually-hidden { position: absolute !important; height: 1px; width: 1px; overflow: hidden; clip: rect(1px, 1px, 1px, 1px); white-space: nowrap; }
+
+        /* sticky header */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: saturate(1.2) blur(8px);
+            background: #000000;
+            border-bottom: 1px solid rgba(0, 208, 132, 0.2);
+        }
+        .site-header__inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 14px 20px;
+        }
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: #ffffff;
+        }
+        .brand__logo { 
+            width: 40px; 
+            height: 40px; 
+            border-radius: 8px; 
+            object-fit: cover; 
+            box-shadow: 0 6px 20px rgba(0,208,132,.15);
+            background: transparent;
+        }
+        .brand__word { display: none; }
+        @media (min-width: 420px) { .brand__word { display: inline; } }
+        nav.primary-nav { display: none; gap: 22px; align-items: center; }
+        nav.primary-nav a { 
+            font-weight: 600; 
+            opacity: .85; 
+            color: #ffffff;
+        }
+        nav.primary-nav a:hover { 
+            opacity: 1; 
+            color: var(--accent);
+        }
+        .dropdown {
+            position: relative;
+        }
+        .dropdown-toggle {
+            font-weight: 600;
+            opacity: .85;
+            color: #ffffff;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .dropdown-toggle:hover {
+            opacity: 1;
+            color: var(--accent);
+        }
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            margin-top: 12px;
+            background: #000000;
+            border: 1px solid rgba(0, 208, 132, 0.3);
+            border-radius: 12px;
+            padding: 8px;
+            min-width: 200px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateX(-50%) translateY(-10px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 100;
+        }
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+        .dropdown-menu a {
+            display: block;
+            padding: 12px 16px;
+            color: #ffffff;
+            font-weight: 500;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+        .dropdown-menu a:hover {
+            background: rgba(0, 208, 132, 0.15);
+            color: var(--accent);
+        }
+        .dropdown-sub {
+            border-top: 1px solid rgba(255,255,255,0.08);
+            margin-top: 6px;
+            padding-top: 8px;
+            display: grid;
+            gap: 6px;
+        }
+        .dropdown-sub__title {
+            padding: 6px 10px;
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 13px;
+        }
+        .dropdown-sub__link {
+            padding-left: 12px;
+        }
+        .header-cta {
+            display: none; padding: 10px 14px; background: var(--accent); color: #021; font-weight: 700; border-radius: 10px;
+            box-shadow: 0 8px 24px rgba(0,208,132,.35);
+        }
+        .header-cart {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 14px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            font-weight: 600;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            text-decoration: none;
+        }
+        .header-cart:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+        .header-cart__icon {
+            font-size: 20px;
+        }
+        .header-cart__badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: var(--accent);
+            color: #021;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 2px 6px;
+            border-radius: 10px;
+            min-width: 18px;
+            text-align: center;
+            display: none;
+        }
+        .header-cart__badge.active {
+            display: block;
+        }
+        @media (min-width: 768px) {
+            nav.primary-nav { display: inline-flex; }
+            .header-cta { display: inline-flex; }
+            .header-cart { display: inline-flex; }
+        }
+
+        /* sections */
+        .section { padding: 56px 20px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .section h2 { font-size: clamp(24px, 4vw, 36px); margin: 0 0 14px; letter-spacing: -0.02em; }
+        .section p.lead { margin: 0 0 24px; font-size: 16px; opacity: .8; }
+
+        /* Page Header */
+        .page-header {
+            text-align: center;
+            padding: 100px 20px 80px;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0f0f0f 100%);
+            color: #ffffff;
+            position: relative;
+            overflow: hidden;
+        }
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(0,208,132,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(0,208,132,0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        .page-header > * {
+            position: relative;
+            z-index: 1;
+        }
+        .back-link {
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 30px;
+            color: #d0d0d0;
+            padding: 10px 20px;
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 50px;
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        .back-link:hover {
+            color: var(--accent);
+            border-color: var(--accent);
+            background: rgba(0,208,132,0.15);
+            transform: translateX(-4px);
+            box-shadow: 0 4px 20px rgba(0,208,132,0.2);
+        }
+        .page-header h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            margin: 0 0 20px;
+            color: #ffffff;
+            background: linear-gradient(135deg, #ffffff 0%, var(--accent) 50%, #ffffff 100%);
+            background-size: 200% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientFlow 5s ease infinite;
+        }
+        .page-header .lead {
+            color: #d0d0d0;
+            opacity: 0.9;
+        }
+        
+        @keyframes gradientFlow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* Average Rating */
+        .average-rating {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0f0f0f 100%);
+            color: #ffffff;
+            padding: 60px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .average-rating::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(0,208,132,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(0,208,132,0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        .average-rating__content {
+            position: relative;
+            z-index: 1;
+        }
+        .average-rating__title {
+            font-size: 18px;
+            color: #d0d0d0;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+        .average-rating__score {
+            font-size: clamp(56px, 9vw, 84px);
+            font-weight: 900;
+            background: linear-gradient(135deg, #ffffff 0%, var(--accent) 50%, #ffffff 100%);
+            background-size: 200% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 0 0 12px;
+            line-height: 1;
+            text-shadow: 0 0 40px rgba(0, 208, 132, 0.5);
+            animation: gradientFlow 5s ease infinite;
+        }
+        .average-rating__stars {
+            font-size: 42px;
+            letter-spacing: 6px;
+            margin-bottom: 12px;
+            filter: drop-shadow(0 4px 8px rgba(255, 193, 7, 0.4));
+        }
+        .average-rating__count {
+            font-size: 16px;
+            color: #b0b0b0;
+        }
+
+        /* Reviews Section */
+        .reviews {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0f0f0f 100%);
+            color: #ffffff;
+            position: relative;
+            overflow: hidden;
+        }
+        .reviews::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(0,208,132,0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(0,208,132,0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        .reviews .container {
+            position: relative;
+            z-index: 1;
+        }
+        .reviews h2 {
+            color: #ffffff;
+        }
+        .reviews .lead {
+            color: #d0d0d0;
+        }
+        .reviews__grid {
+            display: flex;
+            gap: 24px;
+            overflow: hidden;
+            position: relative;
+            padding: 20px 0;
+        }
+        .reviews__track {
+            display: flex;
+            gap: 24px;
+            animation: scrollRightToLeft 30s linear infinite;
+            will-change: transform;
+        }
+        .reviews__track:hover {
+            animation-play-state: paused;
+        }
+        @keyframes scrollRightToLeft {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+        .review-card {
+            background: linear-gradient(145deg, rgba(26, 26, 26, 0.8), rgba(20, 20, 20, 0.6));
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 2px solid rgba(0, 208, 132, 0.2);
+            border-radius: 24px;
+            padding: 32px;
+            box-shadow: 
+                0 12px 40px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            flex: 0 0 auto;
+            min-width: 300px;
+            max-width: 400px;
+        }
+        .review-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--accent));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .review-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 208, 132, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            pointer-events: none;
+        }
+        .review-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: rgba(0, 208, 132, 0.4);
+            box-shadow: 
+                0 24px 48px rgba(0, 208, 132, 0.25),
+                0 0 0 1px rgba(0, 208, 132, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            background: linear-gradient(145deg, rgba(30, 30, 30, 0.85), rgba(24, 24, 24, 0.7));
+        }
+        .review-card:hover::before {
+            transform: scaleX(1);
+        }
+        .review-card:hover::after {
+            opacity: 1;
+        }
+        .review-card__header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+            gap: 16px;
+        }
+        .review-card__author {
+            flex: 1;
+        }
+        .review-card__name {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--accent);
+            margin: 0 0 4px;
+        }
+        .review-card__date {
+            font-size: 14px;
+            color: #b0b0b0;
+        }
+        .review-card__stars {
+            font-size: 20px;
+            letter-spacing: 2px;
+            flex-shrink: 0;
+            filter: drop-shadow(0 2px 4px rgba(255, 193, 7, 0.3));
+        }
+        .review-card__text {
+            font-size: 16px;
+            line-height: 1.7;
+            color: #d0d0d0;
+            margin: 0;
+        }
+        @media (min-width: 720px) { 
+            .review-card {
+                min-width: 350px;
+                max-width: 450px;
+            }
+        }
+        @media (min-width: 1024px) {
+            .review-card {
+                min-width: 400px;
+                max-width: 500px;
+            }
+        }
+
+        /* Star Rating */
+        .star {
+            color: rgba(255, 255, 255, 0.2);
+            display: inline-block;
+            text-shadow: 0 0 8px rgba(255, 193, 7, 0.3);
+            transition: all 0.3s ease;
+        }
+        .star.filled {
+            color: #ffc107;
+            text-shadow: 0 0 12px rgba(255, 193, 7, 0.6), 0 0 20px rgba(255, 193, 7, 0.3);
+            filter: drop-shadow(0 2px 4px rgba(255, 193, 7, 0.4));
+        }
+        .star.half {
+            background: linear-gradient(90deg, #ffc107 50%, rgba(255, 255, 255, 0.2) 50%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: none;
+        }
+        .average-rating__stars .star.filled {
+            font-size: 36px;
+            text-shadow: 0 0 16px rgba(255, 193, 7, 0.8), 0 0 24px rgba(255, 193, 7, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header" role="navigation" aria-label="Ana menü">
+        <div class="site-header__inner">
+            <a class="brand" href="index.html" aria-label="ESFİT anasayfa">
+                <img class="brand__logo" src="logo.jpg" alt="ESFİT logo">
+                <span class="brand__word">ESFİT</span>
+            </a>
+            <nav class="primary-nav" aria-label="Birincil">
+                <a href="index.html">Anasayfa</a>
+                <a href="programlar.html">Programlar</a>
+                <a href="fiyatlar.html">Fiyatlar</a>
+                <div class="dropdown">
+                    <span class="dropdown-toggle">Ürünler <span style="font-size: 12px;">▼</span></span>
+                    <div class="dropdown-menu">
+                        <a href="yogaürünleri.html">Yoga Ürünleri</a>
+                        <a href="supplement.html">Supplementler</a>
+                        <div class="dropdown-sub">
+                            <span class="dropdown-sub__title">Giyim</span>
+                            <a class="dropdown-sub__link" href="kadıngiyim.html">Kadın</a>
+                            <a class="dropdown-sub__link" href="erkekgiyim.html">Erkek</a>
+                        </div>
+                    </div>
+                </div>
+                <a href="yorumlar.html">Yorumlar</a>
+                <a href="iletisim.html">İletişim</a>
+            </nav>
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <a class="header-cart" href="sepet.html" aria-label="Sepetim">
+                    <span class="header-cart__icon">🛒</span>
+                    <span class="header-cart__badge" id="cartBadge"></span>
+                </a>
+                <a class="header-cta" href="hemenbasla.html">Hemen Başla</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="average-rating">
+        <div class="average-rating__content">
+            <div class="average-rating__title">Ortalama Değerlendirme</div>
+            <div class="average-rating__score" id="averageScore">4.8</div>
+            <div class="average-rating__stars" id="averageStars"></div>
+            <div class="average-rating__count" id="reviewCount">24 değerlendirme</div>
+        </div>
+    </section>
+
+    <section class="section reviews">
+        <div class="container">
+            <div class="reviews__grid" id="reviewsGrid">
+                <!-- Reviews will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Sample reviews data
+        const reviews = [
+            { name: "Serkan", date: "2024-01-15", rating: 5, text: "Salon tertemiz ve ekipmanlar harika. Koçlar çok ilgili! Herkese tavsiye ederim." },
+            { name: "Melih", date: "2024-01-10", rating: 5, text: "Programlarım kişiye özel; sakatlanmadan ilerliyorum. Çok memnunum." },
+            { name: "Zeynep", date: "2024-01-08", rating: 5, text: "İlk haftadan motivasyonum yükseldi. Tavsiye ediyorum. Harika bir ortam!" },
+            { name: "Ahmet", date: "2024-01-05", rating: 4, text: "Ekipmanlar modern ve bakımlı. Tek eksiğimiz daha fazla grup dersi olabilir." },
+            { name: "Ayşe", date: "2024-01-03", rating: 5, text: "Yoga dersleri harika! Eğitmenler çok profesyonel. Kesinlikle devam edeceğim." },
+            { name: "Can", date: "2023-12-28", rating: 4, text: "Fiyat-performans açısından çok iyi. Salon her zaman temiz ve düzenli." },
+            { name: "Elif", date: "2023-12-25", rating: 5, text: "Kişisel antrenör desteği sayesinde hedeflerime ulaştım. Teşekkürler ESFİT!" },
+            { name: "Burak", date: "2023-12-20", rating: 5, text: "Mobilite dersleri hayatımı değiştirdi. Artık daha esnek ve ağrısızım." }
+        ];
+
+        // Calculate average rating
+        function calculateAverage() {
+            const total = reviews.reduce((sum, review) => sum + review.rating, 0);
+            const average = (total / reviews.length).toFixed(1);
+            return parseFloat(average);
+        }
+
+        // Render stars
+        function renderStars(rating, container) {
+            container.innerHTML = '';
+            const fullStars = Math.floor(rating);
+            const hasHalfStar = rating % 1 >= 0.5;
+            
+            for (let i = 0; i < 5; i++) {
+                const star = document.createElement('span');
+                star.className = 'star';
+                if (i < fullStars) {
+                    star.className += ' filled';
+                    star.textContent = '★';
+                } else if (i === fullStars && hasHalfStar) {
+                    star.className += ' half';
+                    star.textContent = '★';
+                } else {
+                    star.textContent = '★';
+                }
+                container.appendChild(star);
+            }
+        }
+
+        // Format date
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('tr-TR', { year: 'numeric', month: 'long', day: 'numeric' });
+        }
+
+        // Initialize page
+        function init() {
+            // Set average rating
+            const average = calculateAverage();
+            document.getElementById('averageScore').textContent = average;
+            renderStars(average, document.getElementById('averageStars'));
+            document.getElementById('reviewCount').textContent = `${reviews.length} değerlendirme`;
+
+            // Render reviews in scrolling track
+            const grid = document.getElementById('reviewsGrid');
+            const track = document.createElement('div');
+            track.className = 'reviews__track';
+            
+            // Create review card element
+            function createReviewCard(review) {
+                const card = document.createElement('div');
+                card.className = 'review-card';
+                
+                const starsContainer = document.createElement('div');
+                starsContainer.className = 'review-card__stars';
+                renderStars(review.rating, starsContainer);
+                
+                card.innerHTML = `
+                    <div class="review-card__header">
+                        <div class="review-card__author">
+                            <h3 class="review-card__name">${review.name}</h3>
+                            <div class="review-card__date">${formatDate(review.date)}</div>
+                        </div>
+                        ${starsContainer.outerHTML}
+                    </div>
+                    <p class="review-card__text">${review.text}</p>
+                `;
+                
+                return card;
+            }
+            
+            // Add reviews twice for seamless loop
+            reviews.forEach(review => {
+                track.appendChild(createReviewCard(review));
+            });
+            reviews.forEach(review => {
+                track.appendChild(createReviewCard(review));
+            });
+            
+            grid.appendChild(track);
+        }
+
+        // Run on page load
+        init();
+        
+        // Update cart badge
+        function updateCartBadge() {
+            const cartBadge = document.getElementById('cartBadge');
+            if (cartBadge) {
+                const cart = JSON.parse(localStorage.getItem('esfitCart') || '[]');
+                const count = cart.length;
+                if (count > 0) {
+                    cartBadge.textContent = count;
+                    cartBadge.classList.add('active');
+                } else {
+                    cartBadge.classList.remove('active');
+                }
+            }
+        }
+        updateCartBadge();
+    </script>
+</body>
+</html>
